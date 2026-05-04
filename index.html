@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+}
+
+/* CINEMATIC INTRO */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.intro-text {
+    font-size: 28px;
+    opacity: 0;
+    animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+    0% {opacity: 0;}
+    20% {opacity: 1;}
+    80% {opacity: 1;}
+    100% {opacity: 0;}
+}
+
+/* MAIN CONTENT */
+#main {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffd6e0, #ffeef5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#message {
+    font-size: 42px;
+    font-weight: bold;
+    border-right: 3px solid black;
+    color: black;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#flower {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1.5s ease;
+    margin-top: 20px;
+    font-size: 80px;
+}
+
+.show {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+    <div class="intro-text">Sometimes...</div>
+</div>
+
+<!-- 💖 MAIN -->
+<div id="main">
+    <div id="message"></div>
+    <div id="flower">💐</div>
+</div>
+
+<script>
+// Intro sequence text
+const introLines = [
+    "Sometimes...",
+    "you just need one moment...",
+    "to ask something simple."
+];
+
+let introIndex = 0;
+
+function showIntroText() {
+    if (introIndex < introLines.length) {
+        const text = document.createElement("div");
+        text.className = "intro-text";
+        text.innerText = introLines[introIndex];
+        document.getElementById("intro").innerHTML = "";
+        document.getElementById("intro").appendChild(text);
+        introIndex++;
+        setTimeout(showIntroText, 2500);
+    } else {
+        // Transition to main
+        document.getElementById("intro").style.display = "none";
+        const main = document.getElementById("main");
+        main.style.opacity = 1;
+        startMain();
+    }
+}
+
+showIntroText();
+
+// Typing effect
+function startMain() {
+    const text = "ano tara?";
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 120);
+        }
+    }
+
+    type();
+
+    setTimeout(() => {
+        document.getElementById("message").style.borderRight = "none";
+        document.getElementById("flower").classList.add("show");
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
